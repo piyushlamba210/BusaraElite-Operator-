@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BusaraElite Smart Operator Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f1f5f9;
+    color:#0f172a;
+}
+
+/* =======================
+LAYOUT
+======================= */
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =======================
+SIDEBAR
+======================= */
+
+.sidebar{
+    width:280px;
+    background:#0f172a;
+    padding:30px 20px;
+    position:fixed;
+    height:100vh;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:50px;
+}
+
+.logo span{
+    color:#ff3b30;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#cbd5e1;
+    padding:16px;
+    border-radius:18px;
+    transition:0.3s;
+    font-weight:500;
+}
+
+.menu a:hover,
+.menu .active{
+    background:linear-gradient(135deg,#ff3b30,#ff6b35);
+    color:white;
+}
+
+/* =======================
+MAIN
+======================= */
+
+.main{
+    margin-left:280px;
+    width:100%;
+    padding:35px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+    gap:20px;
+}
+
+.topbar h1{
+    font-size:34px;
+}
+
+.topbar p{
+    color:#64748b;
+    margin-top:5px;
+}
+
+.search-box{
+    width:320px;
+    padding:16px 20px;
+    border:none;
+    border-radius:18px;
+    outline:none;
+    background:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* =======================
+STATS
+======================= */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:white;
+    border-radius:28px;
+    padding:28px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.05);
+}
+
+.card h2{
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#64748b;
+}
+
+.red{
+    border-left:6px solid #ff3b30;
+}
+
+.green{
+    border-left:6px solid #16a34a;
+}
+
+.blue{
+    border-left:6px solid #2563eb;
+}
+
+.orange{
+    border-left:6px solid #f97316;
+}
+
+/* =======================
+GRID
+======================= */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:25px;
+}
+
+.panel{
+    background:white;
+    padding:30px;
+    border-radius:28px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.05);
+}
+
+.panel h2{
+    margin-bottom:25px;
+    font-size:26px;
+}
+
+/* =======================
+TABLE
+======================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:18px;
+    text-align:left;
+}
+
+th{
+    background:#f8fafc;
+}
+
+tr{
+    border-bottom:1px solid #e2e8f0;
+}
+
+.status{
+    padding:10px 16px;
+    border-radius:40px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.available{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.running{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.maintenance{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+.booked{
+    background:#fef9c3;
+    color:#ca8a04;
+}
+
+.offline{
+    background:#e2e8f0;
+    color:#475569;
+}
+
+/* =======================
+LIVE TRACKING
+======================= */
+
+.map{
+    height:260px;
+    border-radius:24px;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.live-box{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+    background:#f8fafc;
+    border-radius:18px;
+    margin-bottom:16px;
+}
+
+.live-box h4{
+    margin-bottom:6px;
+}
+
+.live-box p{
+    color:#64748b;
+    font-size:14px;
+}
+
+.dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#16a34a;
+}
+
+/* =======================
+FORM
+======================= */
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:10px;
+    color:#64748b;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:#f8fafc;
+    border-radius:16px;
+    outline:none;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    padding:18px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#ff3b30,#ff6b35);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* =======================
+RESPONSIVE
+======================= */
+
+@media(max-width:1100px){
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:850px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .layout{
+        flex-direction:column;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .search-box{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Busara<span>Elite</span>
+        </div>
+
+        <div class="menu">
+
+            <a href="#" class="active">🏠 Dashboard</a>
+            <a href="#">🚌 Fleet</a>
+            <a href="#">📍 Live Tracking</a>
+            <a href="#">🚘 Rentals</a>
+            <a href="#">👨‍✈ Drivers</a>
+            <a href="#">📊 Analytics</a>
+            <a href="#">⚙ Settings</a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+                <h1>Smart Operator Dashboard</h1>
+                <p>Track buses, rentals & drivers live</p>
+            </div>
+
+            <input type="text"
+            class="search-box"
+            placeholder="Search buses, drivers, routes...">
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats-grid">
+
+            <div class="card red">
+                <h2>148</h2>
+                <p>Total Buses</p>
+            </div>
+
+            <div class="card green">
+                <h2>52</h2>
+                <p>Free Buses</p>
+            </div>
+
+            <div class="card blue">
+                <h2>84</h2>
+                <p>Running Trips</p>
+            </div>
+
+            <div class="card orange">
+                <h2>₹18.5L</h2>
+                <p>Monthly Revenue</p>
+            </div>
+
+        </div>
+
+        <!-- MAIN GRID -->
+
+        <div class="dashboard-grid">
+
+            <!-- LEFT -->
+
+            <div>
+
+                <!-- BUS STATUS -->
+
+                <div class="panel">
+
+                    <h2>Smart Availability Board</h2>
+
+                    <table>
+
+                        <tr>
+                            <th>Bus</th>
+                            <th>Route</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>Volvo 9600</td>
+                            <td>Delhi → Chandigarh</td>
+                            <td>
+                                <span class="status available">
+                                    Available
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Scania Elite</td>
+                            <td>Jaipur → Udaipur</td>
+                            <td>
+                                <span class="status running">
+                                    Running
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Mercedes Coach</td>
+                            <td>Delhi → Amritsar</td>
+                            <td>
+                                <span class="status maintenance">
+                                    Maintenance
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Volvo Sleeper X</td>
+                            <td>Mumbai → Pune</td>
+                            <td>
+                                <span class="status booked">
+                                    Booked
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <!-- RENTAL PANEL -->
+
+                <div class="panel" style="margin-top:25px;">
+
+                    <h2>Add Rental Vehicle</h2>
+
+                    <div class="input-group">
+                        <label>Vehicle Name</label>
+                        <input type="text"
+                        placeholder="Volvo 9600 / Innova">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Vehicle Type</label>
+
+                        <select>
+                            <option>Luxury Bus</option>
+                            <option>SUV</option>
+                            <option>Mini Coach</option>
+                            <option>Premium Car</option>
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+                        <label>Price Per Day</label>
+                        <input type="number"
+                        placeholder="15000">
+                    </div>
+
+                    <button class="btn">
+                        Add Rental Vehicle
+                    </button>
+
+                </div>
+
+                <!-- DRIVER STATUS -->
+
+                <div class="panel" style="margin-top:25px;">
+
+                    <h2>Driver Live Status</h2>
+
+                    <table>
+
+                        <tr>
+                            <th>Driver</th>
+                            <th>Bus</th>
+                            <th>Status</th>
+                            <th>Location</th>
+                        </tr>
+
+                        <tr>
+                            <td>Rakesh Kumar</td>
+                            <td>Volvo 9600</td>
+                            <td>
+                                <span class="status running">
+                                    Driving
+                                </span>
+                            </td>
+                            <td>Karnal</td>
+                        </tr>
+
+                        <tr>
+                            <td>Aman Singh</td>
+                            <td>Scania Elite</td>
+                            <td>
+                                <span class="status available">
+                                    Online
+                                </span>
+                            </td>
+                            <td>Jaipur</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ravi Sharma</td>
+                            <td>Mercedes Coach</td>
+                            <td>
+                                <span class="status offline">
+                                    Offline
+                                </span>
+                            </td>
+                            <td>Delhi</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div>
+
+                <!-- LIVE TRACKING -->
+
+                <div class="panel">
+
+                    <h2>Live Bus Tracking</h2>
+
+                    <div class="map">
+                        📍 Live GPS Tracking Map
+                    </div>
+
+                    <div class="live-box">
+
+                        <div>
+                            <h4>Volvo 9600</h4>
+                            <p>Current Location: Karnal</p>
+                        </div>
+
+                        <div class="dot"></div>
+
+                    </div>
+
+                    <div class="live-box">
+
+                        <div>
+                            <h4>Scania Elite</h4>
+                            <p>Current Location: Jaipur</p>
+                        </div>
+
+                        <div class="dot"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- ALERTS -->
+
+                <div class="panel" style="margin-top:25px;">
+
+                    <h2>Smart Alerts</h2>
+
+                    <div class="live-box">
+                        <div>
+                            <h4>Fuel Low</h4>
+                            <p>Volvo 9600 needs refuel</p>
+                        </div>
+                    </div>
+
+                    <div class="live-box">
+                        <div>
+                            <h4>Trip Completed</h4>
+                            <p>Scania Elite reached Jaipur</p>
+                        </div>
+                    </div>
+
+                    <div class="live-box">
+                        <div>
+                            <h4>Driver Offline</h4>
+                            <p>Ravi Sharma disconnected</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
